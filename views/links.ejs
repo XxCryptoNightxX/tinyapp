@@ -1,0 +1,15 @@
+<%- include('partials/header', { title: 'My links' }) %>
+<div class="heading"><div><h1>My links</h1><p><%= email %></p></div><a class="button" href="/urls/new">Shorten a URL</a></div>
+<% if (!links.length) { %>
+  <section class="panel"><h2>No short links yet</h2><p>Shorten a URL to get a shareable link.</p></section>
+<% } else { %>
+  <ul class="list">
+    <% for (const link of links) { %>
+      <li class="panel entry">
+        <div><a class="short" href="/u/<%= link.code %>">/u/<%= link.code %></a><p class="destination"><%= link.destination %></p></div>
+        <div class="tools"><span><%= link.visits %> visits</span><a href="/urls/<%= link.code %>">Manage</a></div>
+      </li>
+    <% } %>
+  </ul>
+<% } %>
+<%- include('partials/footer') %>

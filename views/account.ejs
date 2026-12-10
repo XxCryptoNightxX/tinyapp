@@ -1,0 +1,14 @@
+<% const register = mode === 'register'; %>
+<%- include('partials/header', { title: register ? 'Create account' : 'Sign in' }) %>
+<section class="panel auth">
+  <h1><%= register ? 'Create an account' : 'Sign in to TinyApp' %></h1>
+  <p>Shorten links and keep track of visits in one place.</p>
+  <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+  <form action="/<%= mode %>" method="post" class="fields">
+    <input type="hidden" name="csrf" value="<%= csrf %>">
+    <label>Email<input name="email" type="email" autocomplete="email" value="<%= address %>" maxlength="254" required></label>
+    <label>Password<input name="password" type="password" autocomplete="<%= register ? 'new-password' : 'current-password' %>" minlength="8" maxlength="128" required></label>
+    <button><%= register ? 'Create account' : 'Sign in' %></button>
+  </form>
+</section>
+<%- include('partials/footer') %>

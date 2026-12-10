@@ -1,58 +1,26 @@
-const bcrypt = require('bcrypt');
+const { randomBytes, scrypt, timingSafeEqual } = require('node:crypto');
+const { promisify } = require('node:util');
+const derive = promisify(scrypt);
 
-
-const userExists = (email, object) => {
-  const values = Object.values(object);
-  if (!values.find((x) => x["email"] === email)) {
-    return false;
+function normalizeUrl(value) {
+  if (typeof value !== 'string' || value.length > 4096) return null;
+  try {
+    const url = new URL(value.trim());
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return null;
+    return url.href;
+  } catch {
+    return null;
   }
-  return true;
-};
+}
 
-const authenticateUser = (email, password, object) => {
-  let values = Object.values(object);
-  let user = values.find(
-    (x) => x["email"] === email && bcrypt.compareSync(password, x["password"])
-  );
-  if (user) {
-    return user;
-  }
-  return undefined;
-};
+async function hashPassword(password, salt = randomBytes(16).toString('hex')) {
+  const hash = await derive(password, salt, 64);
+  return salt + ':' + hash.toString('hex');
+}
 
-const isLoggedIn = (user) => {
-  if (user) {
-    return true;
-  }
-  return false;
-};
+async function matchesPassword(password, stored) {
+  const candidate = await hashPassword(password, stored?.split(':')[0] || '00000000000000000000000000000000');
+  return Boolean(stored) && timingSafeEqual(Buffer.from(candidate), Buffer.from(stored));
+}
 
-const urlsForUser = (id, object) => {
-  const finalURLs = {};
-  const urls = Object.entries(object)
-    .filter((x) => x[1].userID === id)
-    .map(
-      (el) =>
-        (finalURLs[el[0]] = { longURL: el[1].longURL, userID: el[1].userID })
-    );
-  return finalURLs;
-};
-
-const generateRandomString = () => {
-  return (Math.random() + 1)
-    .toString(36)
-    .substring(7)
-    .split("")
-    .map((el, index) =>
-      typeof el === "string" && index % 2 !== 0 ? el.toUpperCase() : el
-    )
-    .join("");
-};
-
-module.exports = {
-  userExists,
-  authenticateUser,
-  generateRandomString,
-  isLoggedIn,
-  urlsForUser,
-};
+module.exports = { normalizeUrl, hashPassword, matchesPassword };

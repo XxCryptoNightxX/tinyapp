@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · TinyApp</title>
+  <link rel="stylesheet" href="/tinyapp.css">
+</head>
+<body>
+  <header class="bar"><div class="wrap">
+    <a class="brand" href="/">TinyApp</a>
+    <nav aria-label="Account">
+      <% if (email) { %>
+        <a href="/urls">My links</a>
+        <form action="/logout" method="post"><input type="hidden" name="csrf" value="<%= csrf %>"><button class="quiet">Sign out</button></form>
+      <% } else { %>
+        <a href="/login">Sign in</a><a href="/register">Create account</a>
+      <% } %>
+    </nav>
+  </div></header>
+  <main class="wrap content">
