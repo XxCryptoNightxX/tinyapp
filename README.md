@@ -2,7 +2,7 @@
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-725900?style=flat-square&logo=javascript&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-316A32?style=flat-square&logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express-414141?style=flat-square&logo=express&logoColor=white) ![EJS](https://img.shields.io/badge/EJS-6B6400?style=flat-square&logo=ejs&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-2653A2?style=flat-square&logo=css&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-165A77?style=flat-square&logo=sqlite&logoColor=white)
 
-Build an Express app that turns a long address into a short link. Along the way, use EJS templates for forms, keep accounts and links in SQLite, and count visits at the public redirect.
+Turn a long URL into a short link, see how often people visit it, and edit the destination without changing the link.
 
 ![TinyApp dashboard with two example links and a recorded visit](https://raw.githubusercontent.com/XxCryptoNightxX/tinyapp/03c4abe30f560d2471b910eaee3e1fa763f6002b/docs/project-preview.jpg)
 
