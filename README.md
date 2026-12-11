@@ -8,6 +8,12 @@ Turn a long URL into a short link, see how often people visit it, and edit the d
 
 [Quick start](#quick-start) · [Build it step by step](#build-it-step-by-step) · [Test your work](#test-your-work)
 
+## Case study
+
+[![Open the live TinyApp demo. Shorten a URL, follow the redirect, and see the visit count update.](docs/tinyapp-walkthrough.gif)](https://xxcryptonightxx.github.io/XxCryptoNightxX/tinyapp/)
+
+I built an Express URL shortener that generates short codes, tracks visits, and lets account holders edit their links. The browser edition keeps the same create, redirect, and visit-count flow with local storage. Visitors can try it immediately and see the counter change after following a link.
+
 ## Quick start
 
 The completed app is on [`finish/tinyapp`](https://github.com/XxCryptoNightxX/tinyapp/tree/finish/tinyapp). Use Node.js 22.16 or newer.
