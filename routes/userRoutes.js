@@ -7,7 +7,7 @@ const {
   authenticateUser,
 } = require("../helpers");
 const { users } = require("../seeds/userSeeds");
-const { v4: uuidv4 } = require("uuid");
+const { randomUUID: uuidv4 } = require("node:crypto");
 
 router.route("/register")
   .get((req, res) => {
