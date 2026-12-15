@@ -1,5 +1,23 @@
 # TinyApp
 
+<!-- modernized-demo:start -->
+## Try the modernized live demo
+
+[**Open TinyApp →**](https://xxcryptonightxx.github.io/XxCryptoNightxX/tinyapp/) · [All eight demos](https://xxcryptonightxx.github.io/XxCryptoNightxX/) · [Demo source branch](https://github.com/XxCryptoNightxX/tinyapp/tree/master)
+
+A small link workspace with clearer creation controls, searchable saved links, and mobile-friendly editing.
+
+- Create a short link, edit its destination, and copy the link.
+- Search saved links by title, short link, or destination address.
+- Follow a short link and see its visit count change.
+
+**Try it:** Create a link to https://example.com/, follow it, and return to inspect the visit count.
+
+The browser edition needs no account. Its short links resolve only in the browser and site origin that created them; they are not a public shortening service.
+
+The live edition includes the portfolio’s responsive styling and project switcher, plus collection search. These additions are applied by the [portfolio build](https://github.com/XxCryptoNightxX/XxCryptoNightxX/tree/main/demos); a source-only local checkout may look different. The existing setup guide below covers the source application.
+<!-- modernized-demo:end -->
+
 ![JavaScript](https://img.shields.io/badge/JavaScript-725900?style=flat-square&logo=javascript&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-316A32?style=flat-square&logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express-414141?style=flat-square&logo=express&logoColor=white) ![EJS](https://img.shields.io/badge/EJS-6B6400?style=flat-square&logo=ejs&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-2653A2?style=flat-square&logo=css&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-165A77?style=flat-square&logo=sqlite&logoColor=white)
 
 Turn a long URL into a short link, see how often people visit it, and edit the destination without changing the link.
