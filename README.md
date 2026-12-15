@@ -16,6 +16,21 @@ A small link workspace with clearer creation controls, searchable saved links, a
 The browser edition needs no account. Its short links resolve only in the browser and site origin that created them; they are not a public shortening service.
 
 The live edition includes the portfolio’s responsive styling and project switcher, plus collection search. These additions are applied by the [portfolio build](https://github.com/XxCryptoNightxX/XxCryptoNightxX/tree/main/demos); a source-only local checkout may look different. The existing setup guide below covers the source application.
+<!-- modernized-screenshots:start -->
+### Modernized demo screenshots
+
+Captured from the live portfolio demo in December 2026 using sample/demo data. Click an image to open the app.
+
+<a href="https://xxcryptonightxx.github.io/XxCryptoNightxX/tinyapp/"><img src="docs/modernized-demo-desktop.jpg" width="960" alt="TinyApp desktop link creation and saved-link search workspace"></a>
+
+<details>
+<summary>See the mobile layout</summary>
+
+<a href="https://xxcryptonightxx.github.io/XxCryptoNightxX/tinyapp/"><img src="docs/modernized-demo-mobile.jpg" width="320" alt="TinyApp mobile link creation, search, and saved-link cards"></a>
+
+</details>
+<!-- modernized-screenshots:end -->
+
 <!-- modernized-demo:end -->
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-725900?style=flat-square&logo=javascript&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-316A32?style=flat-square&logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express-414141?style=flat-square&logo=express&logoColor=white) ![EJS](https://img.shields.io/badge/EJS-6B6400?style=flat-square&logo=ejs&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-2653A2?style=flat-square&logo=css&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-165A77?style=flat-square&logo=sqlite&logoColor=white)
