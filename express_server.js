@@ -16,11 +16,16 @@ function createApp(databasePath) {
   db.exec(
     'CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, password TEXT NOT NULL);' +
     'CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, csrf TEXT NOT NULL, expires INTEGER NOT NULL, user_id INTEGER REFERENCES users(id));' +
-    'CREATE TABLE IF NOT EXISTS links (code TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), destination TEXT NOT NULL, visits INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL);'
+    'CREATE TABLE IF NOT EXISTS links (code TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), destination TEXT NOT NULL, visits INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL);' +
+    'CREATE INDEX IF NOT EXISTS links_user_created_idx ON links (user_id, created_at DESC, code);' +
+    'CREATE INDEX IF NOT EXISTS sessions_expires_idx ON sessions (expires);'
   );
   const sessionLookup = db.prepare('SELECT sessions.*, users.email FROM sessions LEFT JOIN users ON users.id = sessions.user_id WHERE sessions.id = ? AND expires > ?');
   const sessionInsert = db.prepare('INSERT INTO sessions VALUES (?, ?, ?, ?)');
   const sessionDelete = db.prepare('DELETE FROM sessions WHERE id = ?');
+  const expiredSessions = db.prepare('DELETE FROM sessions WHERE expires <= ?');
+  const listLinks = db.prepare('SELECT * FROM links WHERE user_id = ? ORDER BY created_at DESC, code');
+  const visitLink = db.prepare('UPDATE links SET visits = visits + 1 WHERE code = ? RETURNING destination');
   const app = express();
   app.disable('x-powered-by');
   app.set('views', path.join(__dirname, 'views'));
@@ -33,7 +38,7 @@ function createApp(databasePath) {
   });
   app.use(express.static(path.join(__dirname, 'public')));
   app.get('/u/:code', (req, res) => {
-    const link = db.prepare('UPDATE links SET visits = visits + 1 WHERE code = ? RETURNING destination').get(req.params.code);
+    const link = visitLink.get(req.params.code);
     if (!link) return res.status(404).render('error', { title: 'Short link not found', email: null });
     res.set('Cache-Control', 'no-store').redirect(302, link.destination);
   });
@@ -42,7 +47,7 @@ function createApp(databasePath) {
   function startSession(req, res, userId = null) {
     const id = token();
     const csrf = token();
-    db.prepare('DELETE FROM sessions WHERE expires <= ?').run(Date.now());
+    expiredSessions.run(Date.now());
     sessionInsert.run(id, csrf, Date.now() + SESSION_MS, userId);
     res.cookie(COOKIE, id, { httpOnly: true, sameSite: 'lax', secure: req.secure, maxAge: SESSION_MS, path: '/' });
     return { id, csrf, user_id: userId };
@@ -100,7 +105,7 @@ function createApp(databasePath) {
   });
 
   app.get('/urls', requiresUser, (req, res) => {
-    const links = db.prepare('SELECT * FROM links WHERE user_id = ? ORDER BY created_at DESC, code').all(req.session.user_id);
+    const links = listLinks.all(req.session.user_id);
     res.render('links', { links });
   });
   app.get('/urls/new', requiresUser, (req, res) => res.render('link', { link: null, error: '' }));
